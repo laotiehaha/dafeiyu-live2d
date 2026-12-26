@@ -1,0 +1,50 @@
+大肥鱼桌宠 · 第三方组件与素材
+
+本分支基于 whale-pet-shell / dsh-desktop-petbox，保留原 MIT 声明，详见 LICENSE。
+https://github.com/HoppoChan0721/dsh-desktop-petbox
+应用代码的 MIT 许可不覆盖以下模型、角色、美术、第三方软件或在线服务。
+
+一、静态展示素材
+
+DeepSeek-chan（大肥鱼）使用神宫凉子免费配布模型。
+原画及拆分为神宫凉子，Live2D 建模为霓虹猫_NeonNeko。
+作者发布页 https://gf.bilibili.com/item/detail/1109618072
+视频 https://www.bilibili.com/video/BV1KmxY66EZ3/
+首页半身立绘（assets/manager-whale.png、assets/portraits/）和 docs 下的演示图片
+为桌宠使用该模型呈现的静态展示。assets/icon-*.png 沿用外壳项目的应用图标。
+模型与形象权利归各自作者。请保留出处，遵守原始配布包的使用须知。
+请从作者渠道取得模型，不要重新分发完整模型。另作商业用途应先与权利人确认。
+
+二、运行与构建
+
+Node.js、npm 和 Python 由使用者安装。Electron 及 TypeScript 由 npm 按锁文件安装。
+https://nodejs.org/   https://www.python.org/
+https://github.com/electron/electron   https://github.com/microsoft/TypeScript
+各依赖与所带组件的版权、许可和通知以其分发包为准。
+
+鲸语 Live2D Agent 独立获取。外壳通过本机接口与其通信。
+https://github.com/InariNGT-Ofiicial/jingyu-live2d-agent
+patch/apply-jingyu.mjs 修改使用者指定副本中的 web/app.mjs、web/engine.mjs、
+web/style.css 和 server.py。源码包不提供鲸语发行包、角色模型、贴图、PSD 或 Cubism Core。
+鲸语使用的 PixiJS、pixi-live2d-display、Cubism Web Framework 及 Core 请按各自条款使用。
+https://github.com/pixijs/pixijs
+https://github.com/guansss/pixi-live2d-display
+https://github.com/Live2D/CubismWebFramework
+https://www.live2d.com/en/sdk/download/web/
+
+三、选装语音与记忆
+
+语音识别和合成涉及 NumPy、sherpa-onnx、SenseVoice、Paraformer、Silero VAD、
+Zipformer、Kokoro、QVAC SDK 和 CosyVoice 3，取决于所选引擎与测试方式。
+https://k2-fsa.github.io/sherpa/onnx/
+https://github.com/FunAudioLLM/SenseVoice
+https://github.com/modelscope/FunASR
+https://github.com/snakers4/silero-vad
+https://docs.qvac.tether.io/sdk/ai-capabilities/text-to-speech/
+https://github.com/FunAudioLLM/CosyVoice
+本地向量检索可使用 ONNX Runtime、Tokenizers 与 BGE-small-zh-v1.5。
+https://onnxruntime.ai/   https://huggingface.co/BAAI/bge-small-zh-v1.5
+ONNX 版本 https://huggingface.co/Xenova/bge-small-zh-v1.5
+安装前请分别核对代码、权重、词表及音色的使用范围。源码包不附带权重、参考录音和音色授权。
+使用参考音频前请取得必要授权。第三方模型服务、联网搜索、云端合成和 DSH 联动需单独配置，
+适用所选服务的费用、数据和使用条款。

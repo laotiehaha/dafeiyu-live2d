@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmitOnError": true,
+    "types": [],
+    "lib": ["ES2022", "DOM"],
+    "rootDir": "src/core",
+    "outDir": "src/generated",
+    "newLine": "lf"
+  },
+  "include": ["src/core/*.ts"]
+}

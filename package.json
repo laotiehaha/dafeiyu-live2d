@@ -1,0 +1,39 @@
+{
+  "name": "whale-pet-shell",
+  "version": "0.3.0",
+  "description": "大肥鱼 Windows Live2D 桌宠，支持对话、情绪编排、语音、记忆、日程和屏幕陪看",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/start-pet.cjs",
+    "start:check": "node scripts/start-pet.cjs --check",
+    "release:source": "node scripts/release-source.cjs",
+    "core:build": "node scripts/companion-core.cjs --write",
+    "core:check": "node scripts/companion-core.cjs",
+    "patch": "node patch/apply-jingyu.mjs",
+    "patch:check": "node patch/apply-jingyu.mjs --check",
+    "test": "node scripts/companion-core.cjs && node --test test/chat-performance.test.cjs test/chat-expression-history.test.cjs test/proactive.test.cjs test/memory-events.test.cjs test/speech-probe.test.cjs test/speech-segments.test.cjs test/event-reminder.test.cjs test/screen-observation.test.cjs test/drag.test.cjs test/asr-bubble.test.cjs test/commissions.test.cjs test/daily-companionship.test.cjs test/desktop-operations.test.cjs test/capability-routing.test.cjs test/usage.test.cjs test/round4-routing.test.cjs test/turn-metrics.test.cjs test/chat-cadence.test.cjs test/companion-life.test.cjs test/touch-cache.test.cjs test/round4-delivery.test.cjs test/round4-engineering.test.cjs test/round5-startup.test.cjs test/start-pet.test.cjs test/round5-delivery.test.cjs test/round5-stage.test.cjs test/round5-output.test.cjs test/round6-session.test.cjs test/round6-relationship.test.cjs",
+    "test:sandbox": "node --test --test-isolation=none \"test/*.test.cjs\"",
+    "qa:companion": "node scripts/qa-companionship.cjs",
+    "qa:round6": "node scripts/qa-companionship.cjs --round6-joint --no-report",
+    "qa:round5": "node scripts/qa-companionship.cjs --round5-joint --no-report",
+    "qa:speech:offline": "node scripts/qa-companionship.cjs --speech-offline --no-report",
+    "qa:speech": "node scripts/qa-speech.cjs"
+  },
+  "keywords": [
+    "live2d",
+    "desktop-pet",
+    "electron",
+    "jingyu",
+    "whale"
+  ],
+  "author": "",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "electron": "45.2.1",
+    "typescript": "5.9.3"
+  }
+}

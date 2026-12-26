@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:">
+<title>大肥鱼 · 对话盲听</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7fa;color:#142f47;margin:0;font:16px/1.65 "Microsoft YaHei UI",sans-serif}main{max-width:990px;margin:auto;padding:30px 22px 70px}
+h1,h2,h3,p{margin:0}h1{font-size:28px}h2{font-size:22px;margin:20px 0 8px}p,small{color:#526a7c}button,select{font:inherit;background:white;color:#224668;border:1px solid #cad7e1;border-radius:9px;padding:7px 13px;cursor:pointer}button:hover,select:hover{border-color:#127075}
+button[aria-pressed=true],button.primary{background:#125865;color:white;border-color:#125865}nav,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:15px 0}nav{border-bottom:1px solid #d6e0e9;padding-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:#fff;padding:16px 20px;border:1px solid #dde6eb;border-radius:14px;min-width:0}
+.turn{padding:14px 0;border-top:1px solid #e0e7ed}h3{font-size:18px}small{font-size:14px}audio{width:100%;display:block;margin-top:10px;height:36px}output{display:block;color:#125865;font-weight:bold}label{display:flex;align-items:center;gap:6px;justify-content:space-between;margin:8px 0}select{font-size:14px}summary{cursor:pointer;color:#125865;margin-top:6px}details div{white-space:pre-wrap;margin-top:5px}#name{margin-right:auto}
+@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:20px 12px}nav button{font-size:14px}}
+</style>
+<main>
+<h1>大肥鱼 · 对话盲听</h1>
+<p>五段日常，每段四轮。每组独立打乱左右顺序。先听声音，需要时展开台词。</p>
+<nav aria-label="选择场景"></nav>
+<h2 id="name"></h2>
+<div class="grid" id="pair"></div>
+<div class="bar"><button id="reveal">查看本组版本</button><button class="primary" id="next">下一组 →</button><button id="export">导出评分</button></div>
+<output aria-live="polite" id="status"></output>
+<small>1 分最低，5 分最高。评分只在本页暂存，关闭前可导出。所有音频都在本机，最后一组查资料使用虚构的公园公告。</small>
+</main>
+<script>
+const groups=/*GROUPS*/[];
+const $=s=>document.querySelector(s);
+const el=(tag,parent,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n};
+const axes=['接话贴切','像大肥鱼','想继续聊'];
+const ratings=groups.map(()=>[{},{}]),seen=new Set();
+const editedAfterReveal=new Set();
+let index=0,active=null,sequence=null;
+function stop(){sequence=null;if(active){active.pause();active.currentTime=0;}active=null;}
+function show(i){
+ stop();index=i;
+ const g=groups[i];
+ $('#status').textContent='';
+ [...$('nav').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('#name').textContent=g.title+'  ·  '+(i+1)+' / '+groups.length;
+ $('#pair').replaceChildren();
+ g.sides.forEach((rows,k)=>{
+   const card=el('article',$('#pair')),bar=el('div',card);bar.className='bar';
+   const version=seen.has(i)?(g.first===k?' · 自然接话':' · 原节奏'):'';
+   el('h3',bar,(k?'乙':'甲')+version);
+   const clips=[];
+   el('button',bar,'连听四句').onclick=()=>{stop();sequence=clips;clips[0].currentTime=0;play(clips[0])};
+   el('button',bar,'停止').onclick=stop;
+   rows.forEach((r,j)=>{
+     const t=el('div',card);t.className='turn';
+     el('small',t,(j+1)+'　'+g.inputs[j]);
+     const a=el('audio',t);clips.push(a);a.controls=true;a.preload='metadata';a.src=r.src;
+     a.defaultPlaybackRate=r.rate;a.playbackRate=r.rate; a.onpause=()=>{if(a===active && !a.ended)sequence=null};
+     a.onplay=()=>{if(active && active!==a)active.pause();active=a;if(sequence!==clips)sequence=null};
+     a.onended=()=>{if(active===a && sequence===clips){if(clips[j+1]){clips[j+1].currentTime=0;play(clips[j+1])}else stop()}};
+     const detail=el('details',t);el('summary',detail,'看台词');el('div',detail,r.text);
+   });
+   for(const axis of axes){
+     const line=el('label',card,axis),s=el('select',line);
+     for(let n=0;n<=5;n++)s.add(new Option(n?n+' 分':'待评分',n));
+     s.value=ratings[i][k][axis]||0;
+     s.onchange=()=>{ratings[i][k][axis]=Number(s.value);if(seen.has(i))editedAfterReveal.add(i)};
+   }
+ });
+ $('#reveal').disabled=seen.has(i);
+ $('#next').textContent=i===4?'返回第一组':'下一组 →';
+}
+function play(a){a.play().catch(()=>{$('#status').textContent='浏览器限制了连播，请点音频上的播放按钮。'})}
+groups.forEach((g,i)=>{el('button',$('nav'),g.title).onclick=()=>show(i)});
+$('#next').onclick=()=>show((index+1)%groups.length);
+$('#reveal').onclick=()=>{seen.add(index);show(index)};
+$('#export').onclick=()=>{
+ const rows=groups.map((g,i)=>({id:g.id,title:g.title,revealed:seen.has(i),ratedAfterReveal:editedAfterReveal.has(i),original:ratings[i][1-g.first],candidate:ratings[i][g.first]}));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));
+ a.download='大肥鱼-试听评分.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+show(0);
+</script></html>

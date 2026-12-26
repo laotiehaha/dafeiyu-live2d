@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live2D 桌宠管理器</title>
+    <link rel="stylesheet" href="panel.css">
+  </head>
+  <body>
+    <main class="workspace">
+      <input class="page-choice" type="radio" name="page" id="pagePet" aria-controls="petPage" checked>
+      <input class="page-choice" type="radio" name="page" id="pageChat" aria-controls="chatPage">
+      <input class="page-choice" type="radio" name="page" id="pageVision" aria-controls="visionPage">
+      <input class="page-choice" type="radio" name="page" id="pageSchedule" aria-controls="schedulePage">
+      <input class="page-choice" type="radio" name="page" id="pageMemory" aria-controls="memoryPage">
+      <input class="page-choice" type="radio" name="page" id="pagePersona" aria-controls="personaPage">
+      <input class="page-choice" type="radio" name="page" id="pagePerformance" aria-controls="performancePage">
+      <input class="page-choice" type="radio" name="page" id="pageVoice" aria-controls="voicePage">
+      <input class="page-choice" type="radio" name="page" id="pageDsh" aria-controls="dshPage">
+      <input class="page-choice" type="radio" name="page" id="pageUsage" aria-controls="usagePage">
+      <input class="page-choice" type="radio" name="page" id="pageSettings" aria-controls="settingsPage">
+      <nav class="page-nav" aria-label="管理器页面">
+        <div class="workspace-name"><img src="../assets/icon-64.png" alt=""><div>大肥鱼<small>桌宠管理器</small></div></div>
+        <label for="pagePet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2Z"/></svg>我的桌宠</label>
+        <label for="pageChat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18l-3 3V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6zM7 9h10m-10 4h7"/></svg>对话</label>
+        <label for="pageVision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>屏幕陪看<span id="screenNavStatus" aria-label="共享中" hidden></span></label>
+        <label for="pageSchedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 4h2"/></svg>日程</label>
+        <label for="pageMemory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M12 8h5m-5 4h5m-5 4h3"/></svg>记忆</label>
+        <hr>
+        <label for="pagePersona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 15.2 2 8.8a5.6 5.6 0 0 1 10-3.3 5.6 5.6 0 0 1 10 3.3C22 15.2 12 21 12 21Z"/></svg>人设与陪伴</label>
+        <label for="pagePerformance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 4 2.6 6.4L19 13l-6.4 2.6L10 22l-2.6-6.4L1 13l6.4-2.6L10 4Zm9-3v6m-3-3h6m-2 14v4m-2-2h4"/></svg>情绪表演</label>
+        <label for="pageVoice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-16v12m4.5-8v4"/></svg>语音</label>
+        <label for="pageDsh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 13.5l4-4m-6 7-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 7a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1"/></svg>DSH 联动</label>
+        <hr class="nav-tail">
+        <label for="pageUsage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m5 4V8m5 8V5"/></svg>用量与成本</label>
+        <label for="pageSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--sidebar)"/><circle cx="15" cy="12" r="2" fill="var(--sidebar)"/><circle cx="10" cy="18" r="2" fill="var(--sidebar)"/></svg>设置</label>
+      </nav>
+      <section class="body page manager" id="petPage" aria-labelledby="petHeading">
+        <h1 id="petHeading">我的桌宠</h1>
+        <div class="home-layout">
+          <div class="identity">
+            <div class="portrait">
+              <svg class="sea" viewBox="0 0 360 480" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#d5ecff" d="M0 0H360V480H0Z"/>
+                <path fill="#e1f4ff" d="M0 0H360V105C200 55 165 219 0 167Z"/>
+                <path fill="#c4e4ff" d="M0 265Q90 310 163 263T360 242V480H0Z"/>
+                <path fill="#b1d8fd" d="M0 369C151 330 205 418 360 336V480H0Z"/>
+                <g stroke="white" stroke-width="1.5" fill="#fff" fill-opacity=".32">
+                  <circle cx="48" cy="142" r="14"/><circle cx="67" cy="111" r="5"/>
+                  <circle cx="324" cy="213" r="9"/><circle cx="302" cy="75" r="5"/>
+                  <circle cx="42" cy="295" r="6"/><circle cx="280" cy="47" r="11"/>
+                </g>
+                <path fill="white" d="M42 200q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11m265-69q2 12 12 14-10 2-12 14-2-12-12-14 10-2 12-14M81 49q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8"/>
+              </svg>
+              <img alt="" draggable="false">
+              <svg class="surf" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#fff" opacity=".55" d="M0 17Q72 47 178 21T360 18V48H0Z"/>
+                <path fill="#f1f8ff" d="M0 20C87 -9 196 70 360 19V48H0Z"/>
+              </svg>
+              <button id="changePortrait" type="button" title="点击切换立绘" aria-label="换一张大肥鱼的立绘" aria-describedby="portraitMood">
+                <span class="portrait-switch">
+                  <span id="portraitMood" aria-live="polite"></span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M21 10a9 9 0 0 0-16-3m-2 7a9 9 0 0 0 16 3"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="identity-name"><h2 id="petModel">大肥鱼</h2><span id="petVisibility" role="status">正在连接…</span></div>
+            <div class="identity-actions">
+              <button class="primary" data-page="pageChat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a4 4 0 0 1-4 4H9l-6 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7ZM7 9h10M7 13h6"/></svg>和她聊天</button>
+              <button id="petToggle" type="button" disabled>显示桌宠</button>
+            </div>
+          </div>
+          <div class="home-controls">
+            <section>
+              <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5Z"/></svg>外观</h2>
+              <div class="pref">
+                <span id="fitLabel">显示视角</span>
+                <div class="segment" role="group" aria-labelledby="fitLabel">
+                  <button type="button" data-fit="portrait" aria-pressed="true">近景</button>
+                  <button type="button" data-fit="full" aria-pressed="false">全身</button>
+                </div>
+              </div>
+              <div class="slider-block">
+                <div class="row"><label for="r">桌宠尺寸</label>
+                  <div class="field"><output class="val" id="sizeVal" for="r">380 × 680</output>
+                    <button id="reset" class="icon-action" aria-label="恢复默认尺寸" title="恢复默认尺寸"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+                  </div>
+                </div>
+                <input id="r" type="range" min="420" max="1400" step="10" value="680">
+              </div>
+              <div class="pref"><label for="bubblePos">气泡位置</label>
+                <select id="bubblePos" disabled><option value="top">顶部</option><option value="bottom">底部</option><option value="left">左侧竖排</option><option value="right">右侧竖排</option></select>
+              </div>
+              <div class="pref"><span>桌面位置</span><button id="petTaskbar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M12 3v12m-5-5 5 5 5-5"/></svg>贴到任务栏上方</button></div>
+              <label class="pref">窗口置顶<input type="checkbox" id="onTop" role="switch" disabled></label>
+            </section>
+            <section>
+              <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 15 6-6 3-3 7L5 4ZM15 15l6 6"/></svg>互动</h2>
+              <div class="pref">
+                <label for="petCursorMode">指针追踪</label>
+                <select id="petCursorMode" aria-describedby="petCursorHelp" disabled>
+                  <option value="nearby">桌宠附近</option><option value="full">全区域</option><option value="off">关闭</option>
+                </select>
+              </div>
+              <p id="petCursorHelp" class="sr-only">全区域覆盖桌宠所在屏幕。附近模式可调节范围。</p>
+              <div id="petCursorRange" hidden>
+                <div class="row"><label for="petCursorMargin">追踪范围</label><output class="val" id="petCursorMarginValue" for="petCursorMargin">160 像素</output></div>
+                <input id="petCursorMargin" type="range" min="0" max="600" step="10" value="160" aria-describedby="petCursorRangeHelp" disabled>
+                <p class="hint" id="petCursorRangeHelp">从桌宠窗口边缘向外计算，0 表示仅在窗口内。</p>
+                <div class="hint bad" id="petCursorRangeError" role="status" hidden></div>
+              </div>
+              <label class="pref"><span>分区互动<small>点她的不同部位，会有不同反应</small></span><input id="interactive" type="checkbox" role="switch" disabled></label>
+              <label class="pref"><span>智能穿透<small>透明区域的点击交给下方窗口</small></span><input id="smart" type="checkbox" role="switch" disabled></label>
+            </section>
+          </div>
+        </div>
+        <div id="petFeedback" class="hint" role="status"></div>
+        <button id="setupNeeded" data-page="pageSettings" data-section="stageSetup" hidden>桌宠启动配置不完整，去检查舞台与模型</button>
+      </section>
+      <section class="body page chat" id="chatPage" aria-labelledby="chatTitle">
+        <div class="chat-heading">
+          <h1 id="chatTitle">和大肥鱼聊天</h1>
+          <div class="field">
+            <button data-page="pageSettings" data-section="modelSetup">模型设置</button>
+            <button id="chatClear" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新对话</button>
+          </div>
+        </div>
+        <div id="chatSetup" hidden>先连接对话模型，就能和大肥鱼聊天。<button data-page="pageSettings" data-section="modelSetup">去连接</button></div>
+        <div id="chatEmpty" hidden>
+          <img src="../assets/icon-256.png" alt="">
+          <h2>主人，今天想聊点什么？</h2>
+          <p id="chatEmptyHint">打字，或按住 Ctrl + Shift + 空格说话</p>
+        </div>
+        <div id="chatLog" role="log" aria-label="对话记录"></div>
+        <div class="composer">
+          <div class="chat-controls">
+            <div class="chat-progress" role="status">
+              <div id="chatPhase">可以开始对话</div>
+              <div class="hint bad" id="chatNotice" hidden></div>
+            </div>
+            <div class="field"><button id="voiceCallButton" type="button" disabled>开始语音通话</button><button id="chatStop" type="button" disabled>打断</button></div>
+          </div>
+          <p id="voiceCallStatus" class="hint" role="status" hidden></p>
+          <div id="chatFeedback" class="hint" role="status"></div>
+          <form class="field" id="chatSend">
+            <input id="chatText" type="text" aria-label="聊天消息" placeholder="说点什么…" maxlength="2000" required>
+            <button id="chatSendButton" type="submit">发送</button>
+          </form>
+        </div>
+      </section>
+      <section class="body page vision" id="visionPage" aria-labelledby="visionTitle">
+        <header class="vision-heading">
+          <div><h1 id="visionTitle">屏幕陪看</h1><p>和大肥鱼一起看游戏、视频或正在做的事。</p></div>
+          <div class="field"><button type="button" id="screenWatchStop" hidden>结束共享</button></div>
+        </header>
+        <div id="screenBody">
+          <label class="check"><input type="checkbox" id="screenEnabled" disabled>允许大肥鱼看画面</label>
+          <p class="hint" id="screenShortcut"></p>
+          <div class="vision-layout" id="screenOptions" hidden>
+            <section class="vision-media" aria-labelledby="screenMediaTitle">
+              <h2 id="screenMediaTitle">共享画面</h2>
+              <div id="screenSetup">
+                <div class="field">
+                  <select id="screenKind" aria-label="共享类型"><option value="window">应用窗口</option><option value="screen">整个显示器</option></select>
+                  <select id="screenWindow" aria-label="共享来源"><option value="">选择共享来源</option></select>
+                  <button type="button" id="screenList">刷新</button>
+                  <button type="button" id="screenCapture">预览</button>
+                </div>
+              </div>
+              <div id="screenPlaceholder">选择一个来源后预览画面。</div>
+              <figure id="screenPreview" hidden>
+                <div id="screenImageScroll"></div>
+                <figcaption class="hint"><span id="screenImageInfo"></span>
+                  <span class="btns"><button id="screenZoom" type="button" aria-pressed="false">查看原尺寸</button></span>
+                </figcaption>
+              </figure>
+            </section>
+            <section class="vision-talk" aria-labelledby="screenTalkTitle">
+              <h2 id="screenTalkTitle">和大肥鱼一起看</h2>
+              <p class="hint" id="screenDestination"></p>
+              <div id="screenWatchOptions" hidden>
+                <label class="check"><input type="checkbox" id="screenWatchAuto" checked>画面有值得回应的变化时主动接话</label>
+                <div class="field">
+                  <label for="screenWatchMinutes">陪看时长</label>
+                  <select id="screenWatchMinutes"><option value="15">15 分钟</option><option value="30" selected>30 分钟</option><option value="60">60 分钟</option></select>
+                  <button type="button" class="primary" id="screenWatchStart">开始共享</button>
+                </div>
+              </div>
+              <div class="field" id="screenConfirm" hidden>
+                <input id="screenQuestion" type="text" maxlength="500" aria-label="单次看图问题" placeholder="单次看图问题（选填）">
+                <button type="button" id="screenSend">发送这张画面</button>
+              </div>
+              <section id="screenWatching" aria-labelledby="screenWatchTitle" hidden>
+                <div id="screenWatchHeading">
+                  <h2 id="screenWatchTitle">正在陪看</h2>
+                  <div class="hint" id="screenWatchStats"></div>
+                </div>
+                <label class="check"><input type="checkbox" id="screenWatchMode">主动接话</label>
+                <div id="screenWatchLog" role="log" aria-label="本次陪看对话"></div>
+                <form class="field" id="screenWatchForm">
+                  <input type="text" id="screenWatchQuestion" maxlength="500" aria-label="关于共享画面的提问" placeholder="问大肥鱼当前画面（选填）">
+                  <button type="submit" class="primary" id="screenWatchAsk">问当前画面</button>
+                  <button type="button" id="screenWatchCompare">刚才发生了什么？</button>
+                </form>
+                <p class="hint" id="screenVoiceHelp"></p>
+              </section>
+              <p id="screenAnswer" aria-live="polite" hidden></p>
+              <div class="field" id="screenCancelRow" hidden><button type="button" id="screenCancel">取消看图</button></div>
+              <p class="hint" id="screenStatus" role="status"></p>
+            </section>
+          </div>
+          <details class="vision-summary">
+            <summary>连接与每日用量 <span class="hint" id="screenUsage"></span></summary>
+            <p class="hint" id="screenConnection"></p>
+            <p class="hint" id="screenManualUsage"></p>
+            <p class="hint" id="screenAutoUsage"></p>
+            <p class="hint" id="screenLegacyUsage" hidden></p>
+            <div class="field">
+              <label for="screenLimit">每日看图总上限</label>
+              <input type="number" id="screenLimit" min="1" max="50" value="20" required aria-describedby="screenLimitHint">
+              <button id="screenLimitSave" type="button">保存</button>
+            </div>
+            <p class="hint" id="screenLimitHint">主动陪看最多使用总上限的一半（向下取整）。手动发图和文字、语音提问可以使用当天全部剩余额度。</p>
+          </details>
+        </div>
+      </section>
+      <section class="body page memory" id="memoryPage" aria-labelledby="memoryTitle">
+        <header>
+          <h1 id="memoryTitle">记忆</h1>
+          <p>查看大肥鱼记住的内容和保存在本机的聊天。</p>
+        </header>
+        <details class="memory-assist">
+          <summary>回看轮数、自动提炼与语义检索</summary>
+          <div class="memory-assist-grid">
+            <section class="memory-context-settings" aria-labelledby="memoryContextTitle">
+              <h2 id="memoryContextTitle">对话上下文</h2>
+              <div class="field">
+                <label for="memoryRecentTurns">聊天回复最多回看</label>
+                <select id="memoryRecentTurns" disabled aria-describedby="memoryRecentTurnsHint"></select>
+              </div>
+              <p class="hint" id="memoryRecentUsage" aria-live="polite"></p>
+              <p class="hint" id="memoryRecentTurnsHint">一问一答算一轮。长对话超出回看范围时，继续同一话题可参考近半小时的少量片段。选 0 同时关闭回看和接续片段，长期记忆仍按相关性召回。</p>
+            </section>
+            <section aria-labelledby="memoryAutoTitle">
+              <h2 id="memoryAutoTitle">自动提炼</h2>
+              <label class="check"><input type="checkbox" id="memoryAuto" disabled>自动从对话提炼长期记忆</label>
+              <label class="check"><input type="checkbox" id="memoryIdleExtract" disabled>约 5 分钟没续聊时也自动整理</label>
+              <label class="check"><input type="checkbox" id="memoryEvents" disabled>同时整理并召回相处事件</label>
+              <p class="hint">事件、计划和对话摘要与长期偏好共用提炼额度。关闭相处事件后，已有记录仍可查看和管理。</p>
+              <p class="hint">开启自动提炼后，攒满 20 轮就可整理。开启上方的 5 分钟选项后，未满 20 轮也可在空闲时整理。语音和文字共用额度，自动整理距上次至少 10 分钟。整理时会把筛选后的用户原话发给当前聊天模型，可能产生费用。</p>
+              <form id="memoryLimitForm" class="field row">
+                <label for="memoryDailyLimit">每日上限（批）</label>
+                <input type="number" id="memoryDailyLimit" min="1" max="100" step="1" value="2" required disabled aria-describedby="memoryLimitHint">
+                <button type="submit" id="memoryLimitSave" disabled>保存</button>
+              </form>
+              <p class="hint" id="memoryLimitHint">可设为 1–100 批，自动与手动整理共用，保存后立即生效。</p>
+              <div class="field"><button type="button" id="memoryExtract" disabled>整理一批</button></div>
+              <details id="memoryBatch" hidden><summary>最近一批整理明细</summary><div class="hint" id="memoryBatchDetail"></div></details>
+              <p class="hint" id="memoryAutoStatus" role="status">正在读取整理状态…</p>
+            </section>
+            <section aria-labelledby="memoryVectorTitle">
+              <h2 id="memoryVectorTitle">本地语义检索</h2>
+              <label class="check"><input type="checkbox" id="memoryVectors" disabled>对话中按语义召回记忆</label>
+              <p class="hint">用本机 CPU 理解不同说法。安装时下载中文模型和运行库，检索时在本机计算。</p>
+              <div class="field"><button type="button" id="memoryVectorInstall" disabled>安装本地模型</button></div>
+              <p class="hint" id="memoryVectorStatus" role="status">正在读取模型状态…</p>
+            </section>
+          </div>
+        </details>
+        <div class="field memory-tabs" id="memoryTabs" role="group" aria-label="记忆分类">
+          <button type="button" id="memoryFactsTab" data-memory-view="facts" aria-pressed="true" aria-controls="memoryFactsPane">长期记忆</button>
+          <button type="button" id="memoryEventsTab" data-memory-view="events" aria-pressed="false" aria-controls="memoryEventsPane">相处事件</button>
+          <button type="button" id="memoryArchiveTab" data-memory-view="archive" aria-pressed="false" aria-controls="memoryArchivePane">聊天存档</button>
+          <button type="button" id="memoryProfileTab" data-memory-view="profile" aria-pressed="false" aria-controls="memoryProfile">主人小档案</button>
+        </div>
+        <div class="hint" id="memoryFeedback" role="status"></div>
+        <section id="memoryFactsPane" aria-label="长期记忆">
+          <div class="memory-grid">
+            <div>
+              <form class="field" id="memoryFactSearch">
+                <input type="text" name="query" aria-label="查找长期记忆" placeholder="按主题、内容或检索词查找" maxlength="120">
+                <button type="submit">查找</button>
+                <button type="button" id="memoryAdd" aria-controls="memoryEditor">新增</button>
+              </form>
+              <ul class="memory-list" id="memoryFactList" aria-label="长期记忆记录"></ul>
+              <div class="field"><button type="button" id="memoryFactsMore" hidden>加载更多</button></div>
+            </div>
+            <form class="memory-editor" id="memoryEditor">
+              <h2 id="memoryEditorTitle">新增记忆</h2>
+              <label>主题<input name="topic" type="text" maxlength="48" required placeholder="例如：称呼"></label>
+              <label>记忆内容<textarea name="value" rows="3" maxlength="120" required placeholder="例如：阿蓝"></textarea></label>
+              <label>检索词（可选）<input name="tags" type="text" maxlength="100" placeholder="例如：昵称、名字"></label>
+              <div class="field memory-actions">
+                <button id="memorySave" type="submit">保存记忆</button>
+                <button id="memoryCancel" type="button" hidden>取消编辑</button>
+                <button id="memoryForget" class="memory-forget" type="button" hidden>忘掉这条</button>
+              </div>
+              <p class="hint">也可以在对话里说「记住：称呼=阿蓝」「改成：称呼=小蓝」或「忘掉：称呼」。</p>
+            </form>
+          </div>
+        </section>
+        <section id="memoryEventsPane" aria-label="相处事件" hidden>
+          <p class="hint">记下当时说过什么、事情处于什么状态。发生日期与整理日期分开保存，计划不会自动变成已完成。</p>
+          <div class="memory-grid">
+            <div>
+              <form id="memoryEventSearch" class="event-search">
+                <div class="field"><input type="text" id="memoryEventQuery" aria-label="查找相处事件" placeholder="按事情或原话查找" maxlength="120"><button type="submit">查找</button></div>
+                <div class="event-filters">
+                  <label>类型<select id="memoryEventKind"><option value="">全部类型</option><option value="event">已发生事件</option><option value="plan">计划</option><option value="followup">待续话题</option><option value="summary">对话摘要</option></select></label>
+                  <label>日期起<input type="date" id="memoryEventFrom"></label>
+                  <label>日期止<input type="date" id="memoryEventTo"></label>
+                </div>
+              </form>
+              <ul class="memory-list" id="memoryEventList" aria-label="相处事件记录"></ul>
+              <div class="field"><button type="button" id="memoryEventsMore" hidden>加载更多</button></div>
+            </div>
+            <form id="memoryEventEditor" class="memory-editor event-editor">
+              <h2 id="memoryEventEditorTitle">记录详情</h2>
+              <p class="hint" id="memoryEventEditorHint">选择左侧记录，查看原话出处或更正内容。</p>
+              <fieldset id="memoryEventFields" hidden disabled>
+                <label>主题<input type="text" id="memoryEventTopic" maxlength="36" required></label>
+                <label>记忆内容<textarea id="memoryEventValue" rows="4" maxlength="160" required></textarea></label>
+                <label>状态<select id="memoryEventState"></select></label>
+                <label><span id="memoryEventDateLabel">发生日期（未确认可留空）</span><input type="date" id="memoryEventDate"></label>
+                <p class="hint" id="memoryEventMeta"></p>
+                <div class="field memory-actions"><button type="submit" id="memoryEventSave">保存更正</button><button type="button" id="memoryEventCancel">关闭详情</button><button type="button" id="memoryEventForget" class="memory-forget">忘掉这条</button></div>
+                <p class="hint">更正后以主人填写的内容为准，原话保留作出处。更正待续话题不会重新触发主动接话；需要时请在聊天中重新说“晚点再聊”。</p>
+                <details open><summary>原话出处</summary><ol id="memoryEventSources" class="event-sources"></ol></details>
+                <details><summary>更正记录</summary><ul id="memoryEventAudit" class="event-audit"></ul></details>
+              </fieldset>
+            </form>
+          </div>
+          <p class="hint" id="memoryEventsHint">按事件发生日、计划日期或对话日期筛选；只有年份、月份的记录保留时间范围。随对话批次整理，也可点上方“整理一批”。明确允许的待续话题即时记录，具体时间提醒仍在日程页执行。</p>
+          <p class="hint" id="memoryEventFeedback" role="status"></p>
+        </section>
+        <section id="memoryArchivePane" aria-label="聊天存档" hidden>
+          <form class="field" id="memoryArchiveSearch">
+            <input type="text" name="query" aria-label="查找聊天存档" placeholder="按聊天内容查找" maxlength="120">
+            <button type="submit">查找</button>
+          </form>
+          <ul class="memory-list" id="memoryArchiveList" aria-label="聊天存档记录"></ul>
+          <div class="field"><button type="button" id="memoryArchiveMore" hidden>加载更多</button></div>
+          <p class="hint">「新对话」会另开一段对话。删除存档会同时撤下来自该轮的自动记忆、事件、摘要和待续话题；手动保存的长期记忆单独管理。</p>
+        </section>
+        <section class="memory-profile" id="memoryProfile" aria-labelledby="memoryProfileTab" hidden>
+          <div id="memoryProfilePreview" hidden>
+            <p class="hint">已保存的内容会用于每轮普通对话。你在当轮提出的要求优先。</p>
+            <dl>
+              <dt>称呼</dt><dd id="memoryProfileName"></dd>
+              <dt>相处偏好</dt><dd id="memoryProfilePreferences"></dd>
+            </dl>
+            <div class="field"><button type="button" id="memoryProfileEdit" aria-controls="memoryProfileForm">编辑档案</button></div>
+            <section class="memory-habits" aria-labelledby="memoryHabitsTitle">
+              <h2 id="memoryHabitsTitle">相处习惯</h2>
+              <p class="hint">大肥鱼会跟着当下的对话调整。你反复说到的偏好会在这里变成建议，采用后才会长期保留。</p>
+              <div id="memoryHabitList"></div>
+              <p class="hint" id="memoryHabitStatus" role="status" tabindex="-1"></p>
+            </section>
+          </div>
+          <form id="memoryProfileForm" hidden>
+            <label>称呼<textarea name="name" rows="1" maxlength="120" placeholder="留空则使用人设里的称呼"></textarea></label>
+            <label>相处偏好<textarea name="preferences" rows="3" maxlength="120" placeholder="例如：我忙的时候，少追问，等我接着说。"></textarea></label>
+            <p class="hint">清空一项再保存，会忘掉这项偏好。</p>
+            <div class="field memory-actions">
+              <button type="submit" id="memoryProfileSave">保存档案</button>
+              <button type="button" id="memoryProfileCancel">取消编辑</button>
+            </div>
+          </form>
+          <p class="hint" id="memoryProfileStatus" role="status"></p>
+        </section>
+      </section>
+      <section class="body page schedule" id="schedulePage" aria-labelledby="scheduleTitle">
+        <header class="row"><div><h1 id="scheduleTitle">日程</h1><p>到点叫主人一声，把要做的事记在这里。</p></div><div class="field"><button type="button" id="scheduleAdd">新增提醒</button></div></header>
+        <div class="schedule-alert" id="scheduleAlert" hidden><p id="scheduleAlertText" role="status"></p><div class="field"><button type="button" id="scheduleSnooze">10 分钟后再提醒</button><button type="button" id="scheduleAck">知道了</button></div></div>
+        <nav class="schedule-views field" aria-label="日程视图">
+          <button type="button" id="scheduleRemindersTab" aria-pressed="true" aria-controls="scheduleRemindersView">提醒</button>
+          <button type="button" id="scheduleCommissionsTab" aria-pressed="false" aria-controls="scheduleCommissionsView">委托</button>
+        </nav>
+        <div id="scheduleRemindersView">
+          <label class="check"><input id="scheduleVoice" type="checkbox" disabled>到点语音播报</label>
+          <p class="hint">到点先弹出通知，语音会等当前对话结束。关闭或休眠期间错过的日程，在下次运行时补提醒；工作日提醒会等到周一至周五。</p>
+          <div class="schedule-grid">
+            <section aria-labelledby="scheduleListTitle">
+              <div class="row"><h2 id="scheduleListTitle">提醒列表</h2><div class="field"><select id="scheduleFilter" aria-label="日程分类"><option value="pending">待提醒</option><option value="delivered">已提醒</option><option value="cancelled">已取消</option></select></div></div>
+              <ul id="scheduleList" class="schedule-list" aria-live="polite"></ul>
+            </section>
+            <form id="scheduleForm" class="schedule-editor">
+              <h2 id="scheduleEditorTitle">新建提醒</h2>
+              <label>提醒内容<input type="text" id="scheduleText" maxlength="160" required placeholder="例如：点外卖"></label>
+              <label>提醒时间<input type="datetime-local" id="scheduleTime" step="1" required></label>
+              <label>重复<select id="scheduleRepeat"><option value="once">提醒一次</option><option value="daily">每天提醒</option><option value="weekdays">工作日（周一至周五）</option></select></label>
+              <div class="field"><button type="submit" id="scheduleSave" disabled>保存提醒</button><button type="button" id="scheduleEditCancel" hidden>放弃编辑</button></div>
+              <p class="hint">也可以说“明天18:30提醒我点外卖”或“3号提醒晚十分钟”。工作日按本机时间的周一至周五计算。</p>
+            </form>
+          </div>
+          <p id="scheduleFeedback" class="hint" role="status"></p>
+        </div>
+        <section id="scheduleCommissionsView" class="commission-view" aria-labelledby="commissionTitle" hidden>
+          <header><h2 id="commissionTitle">临时委托</h2><p class="hint">交代一次，大肥鱼到时间跟进，或等指定的 DSH 回合结束再来告诉你。</p></header>
+          <div class="commission-options">
+            <label class="check"><input type="checkbox" id="commissionEnabled" disabled aria-describedby="commissionIntro">启用临时委托</label>
+            <p class="hint" id="commissionIntro">关闭后停止汇报，保留委托。语音沿用聊天播报设置。</p>
+          </div>
+          <p class="hint" id="commissionDsh"></p>
+          <div class="field" id="commissionDshLink" hidden><button id="commissionOpenDsh" type="button">打开 DSH 联动</button></div>
+          <div class="row">
+            <h2 id="commissionListTitle">委托列表</h2>
+            <div class="field"><select id="commissionFilter" aria-label="委托分类"><option value="active">进行中和待汇报</option><option value="history">已结束</option></select></div>
+          </div>
+          <ul class="schedule-list" id="commissionList" aria-labelledby="commissionListTitle"></ul>
+          <p class="hint" id="commissionFeedback" role="status"></p>
+        </section>
+      </section>
+
+      <section class="body page dsh-page" id="dshPage" aria-labelledby="dshTitle">
+        <header>
+          <h1 id="dshTitle">DSH 联动</h1>
+          <p class="hint">跟随 DSH 会话进度，管理点触回话和回合盯办。</p>
+        </header>
+        <form class="group" id="dshFollowForm" aria-labelledby="dshFollowTitle">
+          <h2 id="dshFollowTitle">会话跟随</h2>
+          <p class="hint" id="dshFollowStatus" role="status">正在读取联动状态…</p>
+          <fieldset id="dshFollowFields" disabled>
+            <label class="check"><input id="dshWatch" type="checkbox"> 启用 DSH 会话联动</label>
+            <div class="dsh-field">
+              <label for="dshSessionsDir">DSH 会话目录</label>
+              <div class="field">
+                <input id="dshSessionsDir" type="text" placeholder="DSH 主目录或 sessions 目录">
+                <button type="button" data-pick="dshSessionsDir">浏览</button>
+              </div>
+            </div>
+            <label class="dsh-field" for="dshFollowMode">跟随方式</label>
+            <div class="field">
+              <select id="dshFollowMode">
+                <option value="recent">跟随最近活跃会话</option>
+                <option value="project">跟随指定项目</option>
+                <option value="session">锁定指定会话</option>
+              </select>
+            </div>
+            <div class="field" id="dshFollowProjectRow" hidden>
+              <select id="dshFollowProject" aria-label="要跟随的 DSH 项目"></select>
+            </div>
+            <div class="field" id="dshFollowSessionRow" hidden>
+              <select id="dshFollowSession" aria-label="要锁定的 DSH 会话"></select>
+            </div>
+            <div class="field"><button type="submit">保存联动设置</button></div>
+          </fieldset>
+          <p class="hint" id="dshFollowFeedback" role="status"></p>
+          <label class="check"><input id="dshAutoMood" type="checkbox" disabled> 按会话阶段切换表情</label>
+          <label class="check"><input id="tickBubble" type="checkbox" disabled> 显示阶段气泡</label>
+          <p class="hint">开启会话表情后，阶段气泡可以显示思考、运行命令等进度。</p>
+        </form>
+        <section class="group" aria-labelledby="dshTouchTitle">
+          <h2 id="dshTouchTitle">点触回话</h2>
+          <label class="check"><input id="bridge" type="checkbox" disabled> 将点触交给 DSH 处理</label>
+          <p class="hint" id="dshBridgeStatus">正在读取点触设置…</p>
+          <p class="hint">默认由桌宠本机回话。开启后，已配置的 DSH 插件接管点击回话。</p>
+        </section>
+        <section class="group" aria-labelledby="dshCommissionTitle">
+          <h2 id="dshCommissionTitle">回合盯办</h2>
+          <p class="hint">开启临时委托后，可以对大肥鱼说「DSH 这轮结束了告诉我」。盯办进度和记录都在委托列表。</p>
+          <div class="field"><button id="dshOpenCommissions" type="button">查看临时委托</button></div>
+        </section>
+      </section>
+      <section class="body page" id="personaPage" aria-labelledby="personaTitle">
+        <h1 id="personaTitle">人设与陪伴</h1>
+        <div class="subnav" role="group" aria-label="陪伴设置">
+          <button aria-controls="personaSetup" aria-pressed="true">角色人设</button>
+          <button aria-controls="proactiveSetup" aria-pressed="false">主动陪伴</button>
+        </div>
+        <div id="personaSetup">
+          <section id="chatPersonaSettings">
+            <form id="chatPersonaForm">
+              <label class="row" for="chatPersona">身份、性格和说话习惯</label>
+              <textarea id="chatPersona" rows="13" aria-describedby="chatPersonaHint" disabled></textarea>
+              <div class="hint" id="chatPersonaHint">保存后用于下一轮文字和语音对话，并随对话发送给当前模型。</div>
+              <div class="field">
+                <button type="submit">保存人设</button>
+                <button type="button" id="chatPersonaReset">填入默认</button>
+              </div>
+              <div class="hint" id="chatPersonaFeedback" role="status"></div>
+            </form>
+          </section>
+        </div>
+        <div id="proactiveSetup" hidden>
+          <details id="proactiveSettings" open>
+            <summary>主动接话与勿扰</summary>
+            <div class="proactive-options">
+              <label class="check"><input type="checkbox" id="proactiveEnabled" disabled>让大肥鱼偶尔主动接话</label>
+              <p class="hint">默认关闭。回来时轻轻迎一句，或接续你说过“晚点再聊”的话题。使用当前对话模型和语音设置。</p>
+              <label class="check"><input type="checkbox" id="proactiveDnd" disabled>勿扰：暂停主动接话，日程照常</label>
+              <form id="proactiveBudgetForm">
+                <div class="field"><label for="proactiveDailyLimit">每日最多生成</label><input id="proactiveDailyLimit" type="number" min="0" max="20" step="1" required disabled aria-describedby="proactiveBudgetHint"><span>次</span></div>
+                <div class="field"><label for="proactiveCooldownMin">两次至少间隔</label><input id="proactiveCooldownMin" type="number" min="15" max="240" step="1" required disabled><span>分钟</span></div>
+                <div class="field"><button type="submit" id="proactiveBudgetSave" disabled>保存频率</button></div>
+              </form>
+              <p class="hint" id="proactiveBudgetHint">生成上限可设 0–20 次，间隔 15–240 分钟。失败或选择不说话也占一次；没有新话题不调用模型。</p>
+              <div class="field"><button type="button" id="proactivePause" disabled>安静一小时</button><button type="button" id="proactiveResume" disabled>解除暂停</button></div>
+              <p class="hint" id="proactiveStatus" role="status">正在读取主动陪伴状态…</p>
+              <p class="hint" id="proactiveUsage"></p>
+              <details><summary>待续话题与最近结果</summary>
+                <ul class="proactive-topics" id="proactiveTopics"></ul>
+                <p class="hint" id="proactiveLast"></p>
+                <div class="field"><button type="button" id="proactiveClear" disabled>清空待续话题</button></div>
+              </details>
+              <p class="hint">说“先别说话”可暂停，“可以说话了”可解除。连续两次没回应就先安静，等你再开口。</p>
+              <p class="hint" id="proactiveFeedback" role="status"></p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="body page" id="performancePage" aria-labelledby="performanceTitle">
+        <h1 id="performanceTitle">情绪表演</h1>
+        <div class="subnav" role="group" aria-label="表演设置">
+          <button aria-controls="actingSetup" aria-pressed="true">对话表演</button>
+          <button aria-controls="previewSetup" aria-pressed="false">表情与气泡</button>
+        </div>
+        <div id="actingSetup">
+          <details id="chatPerformanceSettings">
+            <summary>选择情绪与演法</summary>
+            <form id="chatPerformanceForm">
+              <div class="field">
+                <select id="chatPerformanceMood" aria-label="聊天情绪">
+                  <option value="happy">开心</option><option value="excited">兴奋</option>
+                  <option value="shy">害羞</option><option value="affectionate">撒娇</option>
+                  <option value="proud">得意</option><option value="annoyed">嫌弃</option>
+                  <option value="sleepy">困</option><option value="surprised">惊讶</option>
+                  <option value="sad">难过</option>
+                  <option value="greeting">问候</option><option value="playful">调皮</option>
+                  <option value="flustered">慌张</option><option value="confused">困惑</option>
+                  <option value="thinking">思考</option><option value="pout">闹别扭</option>
+                  <option value="neutral">平静</option>
+                </select>
+                <button type="button" id="chatAfterglowPreview" disabled>预览余韵</button>
+              </div>
+              <div class="hint" id="chatActingHint">根据语气、强度选演法，每轮只选一次。</div>
+              <div id="chatTakeList" class="field" role="group" aria-label="选择演法，预览主表情与对应余韵"></div>
+              <div class="hint" id="chatTakeStatus" role="status"></div>
+              <div class="binding-heading">
+                <label for="chatPerformancePreset">鲸语预设</label>
+                <button type="button" id="chatPerformanceRefresh">刷新预设</button>
+              </div>
+              <div id="chatPresetRows">
+                <div class="field">
+                  <select id="chatPerformancePreset" aria-label="鲸语动作预设" disabled><option value="">内置表演</option></select>
+                </div>
+              </div>
+              <div class="field binding-actions">
+                <button type="button" id="chatPerformanceAdd" disabled>添加预设</button>
+                <button type="submit" id="chatPerformanceSave" disabled>保存绑定</button>
+              </div>
+              <div class="hint" id="chatBindingHint"></div>
+              <div class="hint" id="chatPerformanceStatus" role="status"></div>
+            </form>
+            <div class="performance-options">
+              <h2>心情与表演记录</h2>
+              <div class="hint" id="chatPerformanceInfo" hidden></div>
+              <p id="afterglowHint" class="hint">平静约 3 秒，其他情绪通常在 5 到 6 秒后回落。新对话会打断余韵。</p>
+              <div class="hint" id="chatPerformanceOptionsStatus" role="status" aria-live="polite"></div>
+              <div class="field" id="lifeRow" hidden>
+                <span class="hint flex" id="lifeStatus"></span>
+                <button type="button" id="lifeReset">重置心情</button>
+              </div>
+            </div>
+          </details>
+        </div>
+        <section id="previewSetup" hidden>
+          <h2>播放单个表情</h2>
+          <div class="field">
+            <select id="petMood" aria-label="情绪"><option value="happy">开心</option><option value="shy">害羞</option><option value="affectionate">撒娇</option><option value="proud">得意</option><option value="annoyed">嫌弃</option><option value="sleepy">困</option><option value="surprised">惊讶</option></select>
+            <button id="petMoodPlay" type="button">播放表情</button>
+          </div>
+          <h2>显示气泡台词</h2>
+          <form class="field" id="petSayForm">
+            <input id="petSayText" type="text" aria-label="气泡文字" placeholder="输入一句气泡台词" maxlength="120" required>
+            <button type="submit">显示气泡</button>
+          </form>
+          <p class="hint" role="status" id="previewFeedback"></p>
+        </section>
+      </section>
+      <section class="body page" id="voicePage" aria-labelledby="voiceTitle">
+        <h1 id="voiceTitle">语音</h1>
+        <div class="voice-grid">
+          <section class="group" aria-labelledby="speechTitle">
+            <h2 id="speechTitle">语音播报</h2>
+            <label for="ttsEngine">播报引擎</label>
+            <div class="field">
+              <select id="ttsEngine" aria-label="播报引擎">
+                <option value="dashscope">百炼 CosyVoice（云端）</option>
+                <option value="cosyvoice3">CosyVoice 3（本地 GPU）</option>
+                <option value="kokoro">Kokoro（本地轻量）</option>
+              </select>
+            </div>
+            <label class="check"><input id="chatSpeech" type="checkbox">聊天回复自动播报</label>
+            <div class="row"><label for="voiceVolume">播报音量</label><output class="val" id="voiceVolumeValue" for="voiceVolume">50%</output></div>
+            <input id="voiceVolume" type="range" min="0" max="100" step="1" value="50">
+            <details class="voice-options" id="dashscopeOptions">
+              <summary>百炼 CosyVoice 设置（Key / 音色）</summary>
+              <div class="voice-fields">
+                <div class="field">
+                  <input id="dashscopeKey" type="password" aria-label="百炼 API Key" placeholder="sk-...（留空则用 data/dashscope.key）">
+                </div>
+                <div class="field">
+                  <input id="dashscopeVoice" type="text" aria-label="音色" placeholder="音色 id，例如 longxiaochun / 复刻音色 id">
+                </div>
+                <div class="field row">
+                  <label for="dashscopeModel">模型</label>
+                  <input id="dashscopeModel" type="text" placeholder="cosyvoice-v3-flash">
+                </div>
+                <div class="field">
+                  <input id="dashscopeHost" type="text" aria-label="workspace 域名" placeholder="ws-xxxx.cn-beijing.maas.aliyuncs.com">
+                </div>
+              </div>
+            </details>
+            <details class="voice-options" id="cosyVoiceOptions">
+              <summary>CosyVoice 3 运行和音色</summary>
+              <div class="voice-fields">
+                <label class="check"><input id="cosyVoiceGpu" type="checkbox">启用 GPU（Vulkan）</label>
+                <label class="check"><input id="cosyVoicePrewarm" type="checkbox">启动时预热模型</label>
+                <div class="field row">
+                  <label for="cosyVoiceIdleMin">空闲卸载</label>
+                  <input id="cosyVoiceIdleMin" type="number" min="0" max="1440" step="1" placeholder="20">
+                </div>
+                <div class="hint">空闲卸载填 0 表示一直占着显存不卸载。</div>
+                <div class="field row">
+                  <label for="cosyVoicePort">本地服务端口</label>
+                  <input id="cosyVoicePort" type="number" min="1" max="65535" step="1" required>
+                </div>
+                <div class="field">
+                  <input id="cosyVoiceRef" type="text" aria-label="参考录音路径" placeholder="WAV 参考录音，留空使用内置音色">
+                  <button data-pick="cosyVoiceRef" type="button">浏览</button>
+                </div>
+                <div class="field">
+                  <input id="cosyVoiceRefText" type="text" aria-label="参考录音原文" placeholder="参考录音原文，可留空">
+                </div>
+              </div>
+            </details>
+          </section>
+          <section>
+            <h2>语音输入</h2>
+            <details id="voiceSettings" open>
+              <summary>按住说话与通话</summary>
+              <p class="hint" id="voiceShortcut">按住 Ctrl + Shift + 空格说话，松开发送。回复期间按住同一快捷键，可打断并开始说话。</p>
+              <p class="hint">在对话页或右键菜单开启语音通话，停顿后自动发送。录音在本机转写，只有文字会发给对话模型。</p>
+            </details>
+            <details class="voice-options" id="asrOptions" open>
+              <summary>本地语音识别（SenseVoice / Paraformer）</summary>
+              <div class="voice-fields">
+                <div class="field">
+                  <select id="asrEngine" aria-label="识别引擎">
+                    <option value="sensevoice">sherpa-onnx SenseVoice（整句，默认）</option>
+                    <option value="paraformer">sherpa-onnx Paraformer（整句，需自备模型目录）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <input id="asrModelDir" type="text" aria-label="识别模型目录" aria-describedby="asrModelHint" placeholder="留空使用默认 SenseVoice 模型">
+                  <button data-pick="asrModelDir" type="button">浏览</button>
+                </div>
+                <div class="field row">
+                  <label for="asrThreads">解码线程</label>
+                  <input id="asrThreads" type="number" min="1" max="16" step="1" placeholder="2">
+                </div>
+                <label class="check"><input id="asrStreamingPreview" type="checkbox"> 说话时显示暂定识别</label>
+                <div class="hint" id="asrModelHint">两个引擎分别记住模型目录。保存语音设置后重启应用生效。</div>
+              </div>
+            </details>
+          </section>
+        </div>
+        <div class="save-strip">
+          <p class="hint" id="voiceStatus" role="status">保存后重启应用，让识别和播报设置生效。</p>
+          <button class="primary" id="saveVoice" disabled>保存语音设置</button>
+          <button data-restart hidden>重启应用</button>
+        </div>
+      </section>
+      <section class="body page settings" id="settingsPage" aria-labelledby="settingsTitle">
+        <h1 id="settingsTitle">设置</h1>
+        <div class="subnav" role="group" aria-label="设置分类">
+          <button aria-controls="modelSetup" aria-pressed="true">对话模型</button>
+          <button aria-controls="stageSetup" aria-pressed="false">舞台与模型</button>
+          <button aria-controls="cacheSetup" aria-pressed="false">本地缓存</button>
+          <button aria-controls="diagnosticsSetup" aria-pressed="false">运行诊断</button>
+        </div>
+        <section id="modelSetup">
+          <div id="chatSettings">
+            <form id="chatConfig">
+              <label for="chatVendor">模型服务</label>
+              <div class="field">
+                <select id="chatVendor" aria-label="模型服务">
+                  <option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option>
+                  <option value="openrouter">OpenRouter</option><option value="anthropic">Anthropic</option>
+                  <option value="custom">自定义兼容接口</option>
+                </select>
+                <select id="chatProtocol" aria-label="自定义接口协议" hidden>
+                  <option value="chat">Chat Completions</option><option value="responses">Responses</option>
+                </select>
+              </div>
+              <label for="chatBase">服务地址</label>
+              <div class="field"><input id="chatBase" type="text" aria-label="服务地址" placeholder="服务地址（Base URL）"></div>
+              <label for="chatModel">模型 ID</label>
+              <div class="field"><input id="chatModel" type="text" aria-label="模型 ID" placeholder="模型 ID"></div>
+              <label for="chatKey">API Key</label>
+              <div class="field"><input id="chatKey" type="password" aria-label="API Key" placeholder="API Key" autocomplete="off"></div>
+              <label class="check"><input id="chatClearKey" type="checkbox">清除已保存的 Key</label>
+              <label class="check" id="chatWebSearchOption">
+                <input id="chatWebSearch" type="checkbox" aria-describedby="chatWebSearchHint">DeepSeek 联网搜索
+              </label>
+              <div class="hint" id="chatWebSearchHint">开启后，普通闲聊直接回答。查证、实时信息和相关追问保留搜索工具。搜索有结果时按次计费。</div>
+              <label class="check" id="legacyRoutingOption"><input id="legacyRouting" type="checkbox">每轮都向模型提供搜索工具</label>
+              <div class="field"><button type="submit">保存模型连接</button></div>
+              <p id="chatConfigFeedback" class="hint" role="status"></p>
+            </form>
+          </div>
+        </section>
+        <section id="stageSetup" hidden>
+          <div class="group">
+            <h2>依赖路径</h2>
+            <label for="jingyuRepo">鲸语仓库目录</label>
+            <div class="field">
+              <input id="jingyuRepo" type="text" aria-label="鲸语仓库目录" placeholder="鲸语仓库目录（含 server.py）">
+              <button data-pick="jingyuRepo">浏览</button>
+            </div>
+            <label for="modelDir">Live2D 模型目录</label>
+            <div class="field">
+              <input id="modelDir" type="text" aria-label="模型目录" placeholder="模型目录（含 *.model3.json）">
+              <button data-pick="modelDir">浏览</button>
+            </div>
+            <label for="pythonPath">Python 解释器</label>
+            <div class="field">
+              <input id="pythonPath" type="text" aria-label="Python 解释器" placeholder="Python 解释器（留空自动探测）">
+              <button data-pick="pythonPath">浏览</button>
+            </div>
+            <div class="port-pair">
+              <label for="stagePort">鲸语端口
+                <input id="stagePort" type="number" min="1" max="65535" step="1" required aria-label="鲸语端口" placeholder="鲸语端口 61942">
+              </label>
+              <label for="moodPort">控制端口
+                <input id="moodPort" type="number" min="1" max="65535" step="1" required aria-label="控制端口" placeholder="控制端口 61943"></label>
+            </div>
+          </div>
+          <div class="group">
+            <h2>性能</h2>
+            <div class="row"><span>舞台帧率</span><span class="val" id="fpsVal">60 fps</span></div>
+            <div class="field">
+              <select id="fps" aria-label="舞台帧率">
+                <option value="30">30 帧（最省）</option>
+                <option value="60">60 帧（默认）</option>
+                <option value="90">90 帧（更顺）</option>
+                <option value="custom">自定义…</option>
+              </select>
+              <input id="fpsCustom" type="number" aria-label="自定义舞台帧率" min="0" max="240" step="1" placeholder="0–240，0 = 不限" hidden>
+            </div>
+            <p class="hint">帧率修改后立即重载舞台。自定义填 0 表示不限制帧率。</p>
+          </div>
+          <div class="save-strip">
+            <div class="hint" id="status" role="status"></div>
+            <button id="save" class="primary" disabled>保存舞台设置</button>
+            <button data-restart hidden>重启应用</button>
+          </div>
+        </section>
+        <section id="cacheSetup" hidden>
+          <h2>点触语音缓存</h2>
+          <label class="check"><input id="touchCache" type="checkbox" disabled> 缓存本地点触固定短句和口型</label>
+          <div class="field"><button type="button" id="clearTouchCache">清理点触缓存</button><span id="touchCacheStatus" class="hint" role="status"></span></div>
+        </section>
+        <div id="diagnosticsSetup" hidden>
+          <details class="runtime-diagnostics" id="runtimeDiagnostics">
+            <summary>本次运行状态</summary>
+            <div class="diagnostic-body">
+              <div class="hint">显示已保存的设置和本次运行记录。复制报告只包含状态和耗时。</div>
+              <div class="diagnostic-actions">
+                <button type="button" data-diagnostic="read">刷新状态</button>
+                <button type="button" data-diagnostic="copy">复制报告</button>
+                <button type="button" data-diagnostic="port">测试舞台端口</button>
+                <button type="button" data-diagnostic="speech">测试语音合成</button>
+              </div>
+              <div class="hint" id="diagnosticNotice" role="status"></div>
+              <div class="hint">语音测试只生成一条固定台词的音频，不会播放。若使用百炼，这句台词会发送给百炼。</div>
+              <dl class="diagnostic-rows" id="diagnosticRows"></dl>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="body page usage" id="usagePage" aria-labelledby="usageTitle">
+        <header>
+          <h1 id="usageTitle">用量与成本</h1>
+          <p class="hint">查看这台桌宠的模型调用和费用估算。</p>
+        </header>
+        <div class="usage-toolbar">
+          <div class="field usage-tabs" id="usageRange" role="group" aria-label="统计范围">
+            <button type="button" data-days="1" aria-pressed="false">今天</button>
+            <button type="button" data-days="7" aria-pressed="true">近 7 天</button>
+            <button type="button" data-days="30" aria-pressed="false">近 30 天</button>
+          </div>
+          <div class="field">
+            <label for="usageCurrency">币种</label>
+            <select id="usageCurrency"><option value="CNY">人民币（CNY）</option><option value="USD">美元（USD）</option></select>
+          </div>
+        </div>
+        <div id="usageFxRow" class="field" hidden>
+          <label for="usageFx">1 美元折合人民币</label>
+          <input id="usageFx" type="number" min="0.01" max="1000" step="any" aria-describedby="usageFxHint">
+          <span id="usageFxHint" class="hint">参考中间价 6.7167（2026-11-10），可修改。</span>
+        </div>
+        <p id="usageStatus" class="hint" role="status"></p>
+        <dl class="usage-overview" id="usageOverview" hidden>
+          <div><dt>估算费用</dt><dd id="usageTotalCost">—</dd></div>
+          <div><dt>请求数</dt><dd id="usageTotalCalls">—</dd></div>
+          <div><dt>输入 token</dt><dd id="usageTotalInput">—</dd></div>
+          <div><dt>输出 token</dt><dd id="usageTotalOutput">—</dd></div>
+        </dl>
+        <p id="usageCoverage" class="hint" hidden></p>
+        <section class="usage-report" id="usageTrend" aria-labelledby="usageTrendTitle" hidden>
+          <div class="usage-toolbar">
+            <h2 id="usageTrendTitle">每日趋势</h2>
+            <div class="field"><label for="usageMetric">显示</label>
+              <select id="usageMetric"><option value="tokens">Token 用量</option><option value="cost">估算费用</option></select>
+            </div>
+          </div>
+          <div aria-hidden="true">
+            <ul class="usage-chart" id="usageChart"></ul>
+            <p class="hint usage-chart-caption"><span id="usageStartDate"></span><span id="usageLegend"></span><span id="usageEndDate"></span></p>
+          </div>
+        </section>
+        <section class="usage-report" id="usageBreakdown" aria-labelledby="usageBreakdownTitle" hidden>
+          <div class="usage-toolbar">
+            <h2 id="usageBreakdownTitle">用量明细</h2>
+            <div class="field usage-tabs" id="usageGroups" role="group" aria-label="明细分类">
+              <button type="button" data-group="models" aria-pressed="true">按模型</button>
+              <button type="button" data-group="daily" aria-pressed="false">按日期</button>
+              <button type="button" data-group="sources" aria-pressed="false">按功能</button>
+              <button type="button" data-group="turns" aria-pressed="false">按轮次</button>
+            </div>
+          </div>
+          <table class="usage-table" aria-labelledby="usageBreakdownTitle">
+            <thead><tr><th scope="col" id="usageRowTitle">模型</th><th scope="col">请求数</th><th scope="col">输入</th><th scope="col">输出</th><th scope="col">估算费用</th></tr></thead>
+            <tbody id="usageRows"></tbody>
+          </table>
+        </section>
+        <details class="usage-rates" id="usageRates" hidden>
+          <summary>设置模型单价</summary>
+          <form class="usage-rate-form field" id="usageRateForm">
+            <label>模型<select id="usageRateModel"></select></label>
+            <p class="hint">按每百万 token 填写人民币单价。留空缓存单价时按普通输入计价。修改后会重算该模型原先未计价的记录。</p>
+            <fieldset class="usage-rate-fields" id="usageRateFields">
+              <label>普通输入<input name="input" type="number" min="0" max="1000000" step="any" required></label>
+              <label>输出<input name="output" type="number" min="0" max="1000000" step="any" required></label>
+              <label>缓存命中（可选）<input name="cached" type="number" min="0" max="1000000" step="any"></label>
+              <label>缓存写入（可选）<input name="written" type="number" min="0" max="1000000" step="any"></label>
+            </fieldset>
+            <div class="field"><button type="submit">保存单价</button><button type="button" id="usageRateRemove" hidden>移除自填单价</button></div>
+            <p class="hint" id="usageRateStatus" role="status"></p>
+          </form>
+        </details>
+        <p class="hint">从启用后开始记录。费用含已计价的模型调用和 DeepSeek 网页搜索、抓取；语音服务费用另计。DeepSeek 高峰按北京时间周一至周五的公布时段估算，节假日和实际扣费以服务商账单为准。</p>
+      </section>
+    </main>
+    <script src="panel-portrait.js"></script>
+    <script src="panel-navigation.js"></script>
+    <script src="panel.js"></script>
+    <script src="panel-screen.js"></script>
+    <script src="panel-proactive.js"></script>
+    <script src="panel-memory.js"></script>
+    <script src="panel-memory-events.js"></script>
+    <script src="panel-schedule.js"></script>
+    <script src="panel-commissions.js"></script>
+    <script src="panel-usage.js"></script>
+    <script src="panel-diagnostics.js"></script>
+  </body>
+</html>

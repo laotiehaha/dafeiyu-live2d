@@ -1,0 +1,82 @@
+'use strict';
+const {Notification,net}=require('electron');
+const assert=require('node:assert/strict');
+const path=require('node:path'),fs=require('node:fs');
+let notices=0,external=0,deliver;
+exports.connect=host=>{deliver=host.deliverReminder};
+exports.install=root=>{
+  const file=path.join(root,'data/config.json');
+  const cfg=JSON.parse(fs.readFileSync(file,'utf8'));
+  require('./screen-electron.cjs').install(root);
+  // Synthetic frames, no vision call. Ordinary chat stays on the loopback server.
+  const visual=JSON.parse(fs.readFileSync(file,'utf8'));
+  const chat=require('./src/chat'),reply=chat.reply;
+  chat.reply=(_cfg,_key,...args)=>reply(cfg.chatConnection,'',...args);
+  fs.writeFileSync(file,JSON.stringify({...visual,bridge:true,chatAfterglow:false,scheduleVoice:true}));
+  Notification.isSupported=()=>true;
+  Notification.prototype.show=function(){notices++;this.emit('show')};
+  const send=net.fetch.bind(net);
+  net.fetch=(url,...args)=>{
+    if(new URL(url.url||url).hostname!=='127.0.0.1'){external++;throw Error('Joint QA blocks remote requests')}
+    return send(url,...args);
+  };
+};
+exports.run=async({panel,stage,read,until,state,send,report,moodPort,requests,submitted,delay})=>{
+  const vision=(action,value)=>read(panel,`window.petManager.screenObservation(${JSON.stringify(action)},${JSON.stringify(value)})`);
+  const pages=()=>read(stage,'window.qaPages');
+  const archive=()=>read(panel,'window.petManager.memory("archive",{}).then(v=>v.items)');
+  await vision('settings',{enabled:true,limit:4});
+  const [source]=await vision('list','screen');
+  const preview=await vision('preview',source.id);
+  await vision('watch-start',{id:preview.id,automatic:false,minutes:15});
+  await until(async()=>{const w=(await vision('get')).watch;return w&&!w.starting},'quiet watch active');
+  await send('normal');
+  await until(async()=>(await pages()).length===2 && await read(stage,'window.__petAudio && !window.__petAudio.paused'),'page two playing',30000);
+  const prefix=(await pages()).join('');
+  assert.equal(submitted.filter(p=>p.title.startsWith('聊天表演')).length,1);
+  await read(stage,'window.oldPlayer=window.__petAudio;void 0');
+  await read(panel,'window.petManager.chat("stop",'+(await state()).turnId+')');
+  await until(()=>read(stage,'window.oldPlayer.paused'),'old player stopped');
+  const first=(await archive())[0];
+  assert.equal(first.delivery,'interrupted');
+  assert.equal(first.shown,prefix.length);
+  assert(first.shown<first.answer.length && first.resume<first.shown);
+  report('PASS page two interrupted, one opening and confirmed archive prefix');
+  deliver({id:7001,title:'联合验收',due_at:Date.now()});
+  assert.equal(notices,1);
+  await vision('cancel');
+  assert(!(await vision('get')).watch);
+  const reply=await fetch('http://127.0.0.1:'+moodPort+'/say',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({text:'迟到回话',dshReplyId:'qa-expired-r5',expiresAt:Date.now()-1000})});
+  assert.equal((await reply.json()).delivery,'expired');
+  await until(async()=>!(await state()).active && (await pages()).some(p=>p.includes('联合验收')),'single reminder',25000);
+  await send('fresh');
+  await until(async()=>!(await state()).active && (await pages()).some(p=>p.includes('新一轮')),'new topic',25000);
+  const shown=await pages();
+  assert.equal(shown.filter(p=>p.includes('联合验收')).length,1);
+  assert(!shown.join('').includes('迟到回话'));
+  assert.equal(shown.length,4);
+  const rows=await archive();
+  assert.equal(rows.length,2);
+  assert.equal(rows[1].shown,first.shown);
+  assert.equal(rows[0].delivery,'complete');
+  assert.equal(requests(),2);
+  assert.equal(external,0);
+  report('PASS reminder once, watch revoked, late DSH expired, two local requests and two archived turns');
+  const spin=async n=>{
+    const reply=await fetch('http://127.0.0.1:'+moodPort+'/cursor',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"spin":true}'});
+    assert.equal((await reply.json()).spin.stage,n);
+  };
+  const before=stage.getBounds();
+  await spin(1);
+  await until(()=>submitted.some(p=>p.title==='pet · 圈圈眼'),'spin action');
+  const pointer=(type,buttons)=>read(stage,`window.dispatchEvent(new PointerEvent('${type}',{pointerId:17,isPrimary:true,button:0,buttons:${buttons},altKey:true,bubbles:true}));void 0`);
+  await pointer('pointerdown',1);await delay(120);await pointer('pointerup',0);
+  assert.equal(stage.getBounds().height,before.height);
+  await delay(950);await spin(2);
+  await until(()=>submitted.some(p=>p.title==='情绪 · annoyed'),'annoyed action');
+  await delay(1050);await spin(3);
+  await until(()=>submitted.some(p=>p.title==='pet · 生气'),'angry action');
+  assert.equal(external,0);
+  report('PASS spin, injected drag, annoyed and angry transitions');
+};
